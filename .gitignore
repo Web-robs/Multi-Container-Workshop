@@ -19,18 +19,44 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-
 # Virtual environments
 venv/
 env/
 ENV/
-
 # IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-
 # OS
 .DS_Store
 Thumbs.db
+# Docker
+*.log
+.env
+
+# Docker build context artifacts
+*.pid
+*.seed
+*.pid.lock
+
+# Docker volumes, data, and overlay storage
+docker-data/
+
+# Docker internal stuff (never commit)
+.docker/
+
+# Compose override files and envs
+docker-compose.override.yml
+docker-compose.override.yaml
+docker-compose.local.yml
+
+# Environment and secrets
+.env
+.env.*
+!.env.example   # keep an example for others
+
+# Logs and temporary data
+*.log
+tmp/
+.cache/
