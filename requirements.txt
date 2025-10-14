@@ -1,9 +1,7 @@
 fastapi
 uvicorn[standard]
-redis
-pydantic
-flask ==2.3.0
 redis==4.5.0
+pydantic
 pytest
 pytest-cov
 flake8
