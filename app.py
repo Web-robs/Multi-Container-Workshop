@@ -10,25 +10,31 @@ app = FastAPI()
 REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
 REDIS_PORT = int(os.getenv("REDIS_PORT", 6379))
 
-# Retry connection to Redis
+redis = None
 for i in range(5):
     try:
         redis = Redis(host=REDIS_HOST, port=REDIS_PORT, socket_connect_timeout=5)
         redis.ping()
-        print(f"Connected to Redis at {REDIS_HOST}:{REDIS_PORT}")
+        print(f"✅ Connected to Redis at {REDIS_HOST}:{REDIS_PORT}")
         break
     except Exception as e:
-        print(f"Redis connection attempt {i+1} failed: {e}")
+        print(f"⚠️ Redis connection attempt {i+1} failed: {e}")
         time.sleep(2)
+else:
+    print("🚫 Could not connect to Redis after 5 attempts. Continuing without Redis.")
+    redis = None
 
 @app.get("/")
 def hello():
-    try:
-        redis.incr('hits')
-        hits = redis.get('hits').decode('utf-8')
-        return {"message": f"Hello! This page has been visited {hits} times."}
-    except Exception as e:
-        return {"message": "Hello! (Redis unavailable)", "error": str(e)}
+    if redis:
+        try:
+            redis.incr("hits")
+            hits = redis.get("hits").decode("utf-8")
+            return {"message": f"Hello! This page has been visited {hits} times."}
+        except Exception as e:
+            return {"message": "Hello! (Redis error)", "error": str(e)}
+    else:
+        return {"message": "Hello! (Redis unavailable)"}
 
 @app.get("/health")
 def health():
