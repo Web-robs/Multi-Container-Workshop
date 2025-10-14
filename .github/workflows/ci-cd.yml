@@ -42,5 +42,5 @@ jobs:
 
       - name: Build and push Docker image
         run: |
-          docker build -t robenyaghi/myapp:latest .
-          docker push robenyaghi/myapp:latest
+          docker build -t robinyaghi/myapp:latest .
+          docker push robinyaghi/myapp:latest
