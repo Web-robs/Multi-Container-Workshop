@@ -64,11 +64,18 @@ jobs:
       
       - name: Run docker container
         run: docker run -d -p 8000:8000 --name test-container test-app:latest
-      
+
+      - name: Wait for app to start
+        run: |
+          echo "Waiting for app to start..."
+          sleep 10
+          docker logs test-container
+
       - name: Test container
         run: |
-          sleep 5  # wait a few seconds for container to boot
-          curl http://localhost:8000/health
+          echo "Testing app health endpoint..."
+          curl -v http://localhost:8000/health
+
 
   deploy:
     runs-on: ubuntu-latest
